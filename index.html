@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BillBolo — Bolo aur Bill Bharo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f7f6;
+      color: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #ffffff;
+      padding: 32px 24px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      max-width: 480px;
+      width: 100%;
+    }
+    h1 { font-size: 2rem; margin: 0 0 8px; color: #0b5ed7; }
+    p.subtitle { font-size: 1.1rem; color: #555; margin-bottom: 24px; }
+    #mic-btn {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: none;
+      background: #198754;
+      color: white;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(25, 135, 84, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+    #mic-btn.listening {
+      background: #dc3545;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .box {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8f9fa;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      min-height: 60px;
+    }
+    #user-text { font-size: 1rem; color: #666; margin-top: 12px; font-style: italic; }
+    .controls {
+      margin-top: 24px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button.secondary {
+      background: #e9ecef;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BillBolo</h1>
+    <p class="subtitle">Bolo aur Bijli Bill Bharo (Zero Typing)</p>
+
+    <button id="mic-btn" onclick="startConversation()">🎤 BOLIYE</button>
+
+    <div class="box" id="assistant-text">
+      Mic dabayein aur bolein: "Bijli bill jama karna hai"
+    </div>
+    <div id="user-text"></div>
+
+    <div class="controls">
+      <button class="secondary" onclick="resetMemory()">Reset Saved Number</button>
+      <button class="secondary" onclick="simulateNextStep()">Simulate Voice (No-Mic Demo)</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
