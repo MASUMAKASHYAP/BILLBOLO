@@ -7,35 +7,34 @@
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f4f7f6;
+      background-color: #f0f4f8;
       color: #111;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       min-height: 100vh;
       margin: 0;
-      padding: 20px;
-      text-align: center;
+      padding: 16px;
     }
     .card {
       background: #ffffff;
-      padding: 32px 24px;
+      padding: 28px 22px;
       border-radius: 24px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
+      text-align: center;
     }
-    h1 { font-size: 2rem; margin: 0 0 8px; color: #0b5ed7; }
-    p.subtitle { font-size: 1.1rem; color: #555; margin-bottom: 24px; }
+    h1 { font-size: 2rem; margin: 0 0 6px; color: #0b5ed7; }
+    p.subtitle { font-size: 1rem; color: #555; margin: 0 0 20px; }
     #mic-btn {
-      width: 140px;
-      height: 140px;
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
       border: none;
       background: #198754;
       color: white;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(25, 135, 84, 0.35);
@@ -50,29 +49,79 @@
       50% { transform: scale(1.08); }
       100% { transform: scale(1); }
     }
-    .box {
-      margin-top: 24px;
-      padding: 16px;
-      border-radius: 14px;
-      background: #f8f9fa;
-      font-size: 1.25rem;
-      line-height: 1.5;
-      min-height: 60px;
+    #status-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e7f1ff;
+      color: #0b5ed7;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
-    #user-text { font-size: 1rem; color: #666; margin-top: 12px; font-style: italic; }
-    .controls {
-      margin-top: 24px;
+    #chat-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #f8f9fa;
+      max-height: 250px;
+      overflow-y: auto;
+      text-align: left;
       display: flex;
+      flex-direction: column;
       gap: 10px;
+    }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      max-width: 85%;
+    }
+    .msg.bot {
+      background: #e9ecef;
+      color: #111;
+      align-self: flex-start;
+    }
+    .msg.user {
+      background: #0b5ed7;
+      color: #fff;
+      align-self: flex-end;
+    }
+    .input-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .input-row input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .input-row button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0b5ed7;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
     }
     button.secondary {
       background: #e9ecef;
       border: none;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
   </style>
@@ -80,18 +129,25 @@
 <body>
   <div class="card">
     <h1>BillBolo</h1>
-    <p class="subtitle">Bolo aur Bijli Bill Bharo (Zero Typing)</p>
+    <p class="subtitle">Bolo aur Bijli Bill Bharo (Hindi • Assamese • English)</p>
 
-    <button id="mic-btn" onclick="startConversation()">🎤 BOLIYE</button>
+    <button id="mic-btn" onclick="startListening()">🎤 BOLIYE</button>
+    <div><span id="status-badge">Ready — Mic dabayein aur bolein</span></div>
 
-    <div class="box" id="assistant-text">
-      Mic dabayein aur bolein: "Bijli bill jama karna hai"
+    <div id="chat-box">
+      <div class="msg bot">
+        Namaste! Mic dabakar Hindi, Assamese ya English mein bolein. Jaise: <b>"Bijli bill jama karna hai"</b> ya apna consumer number bolein.
+      </div>
     </div>
-    <div id="user-text"></div>
+
+    <div class="input-row">
+      <input type="text" id="text-input" placeholder="Ya yahan bolne jaisa likhein (e.g. 1042008912345)..." onkeydown="if(event.key==='Enter') sendTextInput()" />
+      <button onclick="sendTextInput()">Bhejein</button>
+    </div>
 
     <div class="controls">
-      <button class="secondary" onclick="resetMemory()">Reset Saved Number</button>
-      <button class="secondary" onclick="simulateNextStep()">Simulate Voice (No-Mic Demo)</button>
+      <button class="secondary" onclick="resetAll()">🔄 Reset Conversation</button>
+      <button class="secondary" onclick="forgetNumber()">🗑️ Forget Saved Number</button>
     </div>
   </div>
 
