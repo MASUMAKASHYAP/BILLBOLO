@@ -1,3 +1,12 @@
+## Start with One Command (Docker)
+No secret keys or `.env` files needed. Clone and run:
+
+```bash
+git clone https://github.com && cd billbolo && docker compose up --build
+```
+
+Then open **`http://localhost:8080`** in **Google Chrome** or **Microsoft Edge**.
+
 # BillBolo — Bolo aur Bill Bharo
 
 A voice-first electricity bill payment assistant designed for parents and grandparents (45+) in Tier 2/3 towns (Assam, UP, Bihar, Maharashtra) who face friction with English apps, 13-digit consumer numbers, and UPI PINs.
